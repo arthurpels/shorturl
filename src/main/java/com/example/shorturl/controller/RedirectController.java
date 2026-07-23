@@ -24,6 +24,8 @@ public class RedirectController {
         if (link == null) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "link not found");
         }
+        link.setClicks(link.getClicks() + 1);
+        linkRepository.save(link);
         response.sendRedirect(link.getOriginalUrl());
     }
 }
