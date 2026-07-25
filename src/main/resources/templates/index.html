@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>shorturl</title>
+</head>
+<body>
+    <h1>Сократитель ссылок</h1>
+
+    <form method="post" action="/shorten">
+        <input type="text" name="url" placeholder="https://example.com/some/long/link" size="50" required>
+        <button type="submit">Сократить</button>
+    </form>
+
+</body>
+</html>
