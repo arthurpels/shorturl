@@ -12,5 +12,9 @@
         <button type="submit">Сократить</button>
     </form>
 
+    <p th:if="${shortUrl}">
+        Ваша короткая ссылка: <a th:href="${shortUrl}" th:text="${shortUrl}"></a>
+    </p>
+
 </body>
 </html>
