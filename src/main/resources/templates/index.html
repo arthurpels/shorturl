@@ -17,5 +17,7 @@
         Ваша короткая ссылка: <a th:href="${shortUrl}" th:text="${shortUrl}"></a>
     </p>
 
+    <p th:if="${error}" th:text="${error}" style="color: red;"></p>
+
 </body>
 </html>

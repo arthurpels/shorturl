@@ -22,6 +22,11 @@ public class HomeController {
 
     @PostMapping("/shorten")
     public String shorten(@RequestParam String url, Model model) {
+        if (url == null || url.isEmpty() || !(url.startsWith("http://") || url.startsWith("https://"))) {
+            model.addAttribute("error", "Введите корректную ссылку, начинающуюся с http:// или https://");
+            return "index";
+        }
+
         Link link = linkService.createLink(url);
         model.addAttribute("shortUrl", "http://localhost:8080/" + link.getCode());
         return "index";
