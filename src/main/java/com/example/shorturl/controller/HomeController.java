@@ -21,7 +21,9 @@ public class HomeController {
     }
 
     @PostMapping("/shorten")
-    public String shorten(@RequestParam String url, Model model) {
+    public String shorten(@RequestParam String url,
+                           @RequestParam(required = false) String alias,
+                           Model model) {
         url = url == null ? null : url.trim();
 
         if (url == null || url.isEmpty() || !(url.startsWith("http://") || url.startsWith("https://"))) {
@@ -29,7 +31,12 @@ public class HomeController {
             return "index";
         }
 
-        Link link = linkService.createLink(url);
+        Link link = linkService.createLink(url, alias);
+        if (link == null) {
+            model.addAttribute("error", "Такой алиас уже занят, попробуйте другой");
+            return "index";
+        }
+
         model.addAttribute("shortUrl", "http://localhost:8080/" + link.getCode());
         return "index";
     }

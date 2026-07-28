@@ -16,7 +16,20 @@ public class LinkService {
     private LinkRepository linkRepository;
 
     public Link createLink(String originalUrl) {
-        String code = generateCode();
+        return createLink(originalUrl, null);
+    }
+
+    public Link createLink(String originalUrl, String alias) {
+        String code;
+        if (alias != null && !alias.isEmpty()) {
+            if (linkRepository.findByCode(alias) != null) {
+                return null;
+            }
+            code = alias;
+        } else {
+            code = generateCode();
+        }
+
         Link link = new Link(code, originalUrl);
         return linkRepository.save(link);
     }
