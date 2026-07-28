@@ -3,6 +3,7 @@ package com.example.shorturl.service;
 import com.example.shorturl.model.Link;
 import com.example.shorturl.repository.LinkRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.Random;
@@ -14,6 +15,9 @@ public class LinkService {
 
     @Autowired
     private LinkRepository linkRepository;
+
+    @Value("${shorturl.code-length}")
+    private int codeLength;
 
     public Link createLink(String originalUrl) {
         return createLink(originalUrl, null);
@@ -45,7 +49,7 @@ public class LinkService {
     private String randomCode() {
         Random random = new Random();
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < codeLength; i++) {
             sb.append(CHARS.charAt(random.nextInt(CHARS.length())));
         }
         return sb.toString();

@@ -4,6 +4,7 @@ import com.example.shorturl.model.Link;
 import com.example.shorturl.repository.LinkRepository;
 import com.example.shorturl.service.LinkService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,6 +19,9 @@ public class HomeController {
 
     @Autowired
     private LinkRepository linkRepository;
+
+    @Value("${shorturl.base-url}")
+    private String baseUrl;
 
     @GetMapping("/")
     public String index() {
@@ -47,7 +51,7 @@ public class HomeController {
             return "index";
         }
 
-        model.addAttribute("shortUrl", "http://localhost:8080/" + link.getCode());
+        model.addAttribute("shortUrl", baseUrl + "/" + link.getCode());
         return "index";
     }
 }
