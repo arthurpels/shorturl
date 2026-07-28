@@ -1,6 +1,7 @@
 package com.example.shorturl.controller;
 
 import com.example.shorturl.model.Link;
+import com.example.shorturl.repository.LinkRepository;
 import com.example.shorturl.service.LinkService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -15,9 +16,18 @@ public class HomeController {
     @Autowired
     private LinkService linkService;
 
+    @Autowired
+    private LinkRepository linkRepository;
+
     @GetMapping("/")
     public String index() {
         return "index";
+    }
+
+    @GetMapping("/stats")
+    public String stats(Model model) {
+        model.addAttribute("links", linkRepository.findAll());
+        return "stats";
     }
 
     @PostMapping("/shorten")

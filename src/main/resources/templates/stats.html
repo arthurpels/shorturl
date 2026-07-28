@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>shorturl - stats</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>Статистика</h1>
+
+    <p><a href="/">На главную</a></p>
+
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Код</th>
+            <th>Ссылка</th>
+            <th>Создана</th>
+            <th>Клики</th>
+        </tr>
+        <tr th:each="link : ${links}">
+            <td th:text="${link.code}"></td>
+            <td><a th:href="${link.originalUrl}" th:text="${link.originalUrl}"></a></td>
+            <td th:text="${link.createdAt}"></td>
+            <td th:text="${link.clicks}"></td>
+        </tr>
+    </table>
+
+</body>
+</html>
