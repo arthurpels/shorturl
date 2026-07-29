@@ -3,7 +3,6 @@ package com.example.shorturl.controller;
 import com.example.shorturl.model.Link;
 import com.example.shorturl.repository.LinkRepository;
 import com.example.shorturl.service.LinkService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,14 +13,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class HomeController {
 
-    @Autowired
-    private LinkService linkService;
-
-    @Autowired
-    private LinkRepository linkRepository;
+    private final LinkService linkService;
+    private final LinkRepository linkRepository;
 
     @Value("${shorturl.base-url}")
     private String baseUrl;
+
+    public HomeController(LinkService linkService, LinkRepository linkRepository) {
+        this.linkService = linkService;
+        this.linkRepository = linkRepository;
+    }
 
     @GetMapping("/")
     public String index() {

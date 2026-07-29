@@ -3,7 +3,6 @@ package com.example.shorturl.controller;
 import com.example.shorturl.model.Link;
 import com.example.shorturl.repository.LinkRepository;
 import com.example.shorturl.service.LinkService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,11 +14,13 @@ import java.util.Map;
 @RestController
 public class LinkController {
 
-    @Autowired
-    private LinkService linkService;
+    private final LinkService linkService;
+    private final LinkRepository linkRepository;
 
-    @Autowired
-    private LinkRepository linkRepository;
+    public LinkController(LinkService linkService, LinkRepository linkRepository) {
+        this.linkService = linkService;
+        this.linkRepository = linkRepository;
+    }
 
     @PostMapping("/api/links")
     public Link create(@RequestBody Map<String, String> body) {
